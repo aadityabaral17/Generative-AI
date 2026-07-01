@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/learner_profile.json
+.DS_Store
+venv/
+.env
