@@ -9,6 +9,8 @@ student's own study material.
 
 Everything runs offline. There is no API key and no request quota.
 
+**Author:** [aadityabaral17](https://github.com/aadityabaral17)
+
 ---
 
 ## Contents
