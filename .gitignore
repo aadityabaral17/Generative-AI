@@ -1,6 +1,30 @@
 __pycache__/
 *.pyc
-data/learner_profile.json
 .DS_Store
 venv/
 .env
+
+# Runtime user data
+data/learner_profile.json
+data/chat_sessions.json
+data/uploads/
+
+# Course materials and the index built from them. These are the lecturer's
+# copyrighted PDFs, and the Chroma database stores their extracted text, so
+# both are kept out of this public repository. Add your own files to
+# data/course_materials/<subject>/ and re-index.
+data/course_materials/
+data/chroma_db/
+My Document/
+
+# Generated report: the built PDF/DOCX, the rendered figures and the captured
+# terminal sessions all carry personal details. The scripts that build them
+# are committed; the output is not.
+report/output/
+report/figures/
+report/captures/
+report/authors_local.py
+
+# Machine-local editor state
+.vscode/
+.claude/

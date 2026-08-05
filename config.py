@@ -14,18 +14,20 @@ MODEL_NAME = "qwen3.5-9b"       # must match model ID in LM Studio server tab
 DUMMY_API_KEY = "lm-studio"     # LM Studio ignores this but client requires it
 
 
-def get_llm_client(temperature: float = 0.7) -> ChatOpenAI:
+def get_llm_client(temperature: float = 0.7, max_tokens: int = 700) -> ChatOpenAI:
     """
     Returns a ChatOpenAI client pointed at the local LM Studio server.
     max_tokens=700 gives enough room for multi-part answers (e.g. career
-    comparisons) to finish naturally instead of cutting off mid-sentence.
+    comparisons) to finish naturally instead of cutting off mid-sentence;
+    callers that generate longer structured output (such as a multi-question
+    quiz) can raise it.
     """
     return ChatOpenAI(
         base_url=LM_STUDIO_BASE_URL,
         model=MODEL_NAME,
         api_key=DUMMY_API_KEY,
-        temperature=0.7,
-        max_tokens=700,
+        temperature=temperature,
+        max_tokens=max_tokens,
     )
 
 

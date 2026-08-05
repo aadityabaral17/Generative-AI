@@ -38,16 +38,43 @@ def get_agent():
     return create_react_agent(llm, TOOLS)
 
 
-def run_agent(user_request: str) -> str:
+def run_agent_verbose(user_request: str) -> dict:
     """
-    Run the agent with a user request.
-    Agent decides which tool to call and returns the result.
+    Run the agent and return both the final answer and a trace of the tool
+    calls it made: {"answer": str, "steps": [{"tool", "input", "output"}]}.
+
+    The trace is what makes the agent's multi-step reasoning visible in the
+    web UI instead of only showing the final sentence.
     """
     agent = get_agent()
     result = agent.invoke({
         "messages": [{"role": "user", "content": user_request}]
     })
-    return result["messages"][-1].content
+    messages = result["messages"]
+
+    # Pair each requested tool call with the ToolMessage carrying its result.
+    outputs = {
+        getattr(m, "tool_call_id", None): m.content
+        for m in messages if m.__class__.__name__ == "ToolMessage"
+    }
+    steps = []
+    for m in messages:
+        for call in getattr(m, "tool_calls", None) or []:
+            steps.append({
+                "tool": call.get("name", "unknown"),
+                "input": call.get("args", {}),
+                "output": outputs.get(call.get("id"), ""),
+            })
+
+    return {"answer": messages[-1].content, "steps": steps}
+
+
+def run_agent(user_request: str) -> str:
+    """
+    Run the agent with a user request.
+    Agent decides which tool to call and returns the result.
+    """
+    return run_agent_verbose(user_request)["answer"]
 
 
 if __name__ == "__main__":
